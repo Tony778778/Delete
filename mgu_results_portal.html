@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MGU UGP Examination Results</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    background: #f6f6f6;
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 18px 48px;
+  }
+
+  /* Header lockup matching screenshot */
+  header {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .crest {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+  .uni-stack {
+    text-align: left;
+    line-height: 1.3;
+    color: #5d1831;
+  }
+  .uni-line-1 { font-size: 11.5px; font-weight: 700; }
+  .uni-line-2 { font-size: 12.5px; font-weight: 700; }
+  .uni-line-3 { font-size: 12px; font-weight: 700; }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: #0f172a;
+    text-align: center;
+    letter-spacing: -0.2px;
+  }
+
+  /* Main card */
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 26px 22px 28px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 10px;
+  }
+
+  .select-wrap {
+    position: relative;
+    margin-bottom: 22px;
+  }
+  select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 15px 52px 15px 16px;
+    font-size: 15.5px;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #ffffff;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .select-divider {
+    position: absolute;
+    right: 42px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: #d1d5db;
+    pointer-events: none;
+  }
+  .select-chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #9ca3af;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 16px;
+    font-size: 15.5px;
+    color: #111827;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #ffffff;
+    margin-bottom: 22px;
+  }
+  input::placeholder {
+    color: #6b7280;
+  }
+  select:focus, input:focus {
+    outline: 2px solid #5d1831;
+    border-color: transparent;
+  }
+
+  /* CAPTCHA section */
+  .captcha-box {
+    background: #f2f2f2;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  #captchaImg {
+    background: #ffffff;
+    border-radius: 2px;
+    display: block;
+  }
+  #refresh {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a73e8;
+    transition: transform 0.2s ease;
+  }
+  #refresh:active {
+    transform: rotate(120deg);
+  }
+  .captcha-box input {
+    margin-bottom: 0;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+  }
+
+  /* Primary Button */
+  button.primary {
+    width: 100%;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #ffffff;
+    background: #5d1831;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button.primary:active {
+    background: #461124;
+  }
+
+  button.secondary {
+    width: 100%;
+    padding: 13px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #5d1831;
+    background: #fdf2f5;
+    border: 1px solid #e5b8c6;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: background 0.15s ease;
+  }
+  button.secondary:active {
+    background: #fae1e8;
+  }
+
+  #msg {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    min-height: 20px;
+  }
+  .err { color: #b91c1c; font-weight: 500; }
+
+  /* Result Reveal View */
+  .hidden { display: none !important; }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .result-badge {
+    display: inline-block;
+    background: #fdf2f5;
+    color: #5d1831;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #f3d0db;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .result-meta {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.45;
+  }
+  .result-meta strong {
+    color: #111827;
+  }
+
+  .photo-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1f2937;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    position: relative;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .photo-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .photo-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.78));
+    color: #fff;
+    padding: 20px 14px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-row">
+      <!-- Mahatma Gandhi University Circular Seal SVG -->
+      <svg class="crest" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <defs>
+          <path id="topArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+          <path id="botArc" d="M 18,60 A 42,42 0 0,0 102,60" />
+        </defs>
+        <!-- Outer & Inner Concentric Rings -->
+        <circle cx="60" cy="56" r="50" stroke="#5d1831" stroke-width="3.5" fill="#ffffff"/>
+        <circle cx="60" cy="56" r="45" stroke="#5d1831" stroke-width="1.4"/>
+        <circle cx="60" cy="56" r="32" stroke="#5d1831" stroke-width="2"/>
+        
+        <!-- Circular Seal Text -->
+        <text fill="#5d1831" font-size="7.6" font-weight="800" letter-spacing="0.9">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">MAHATMA GANDHI UNIVERSITY</textPath>
+        </text>
+        <text fill="#5d1831" font-size="7.4" font-weight="800" letter-spacing="1.2">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">• KOTTAYAM •</textPath>
+        </text>
+
+        <!-- Central Spoked Wheel (Dharma Chakra) -->
+        <circle cx="60" cy="56" r="24" stroke="#5d1831" stroke-width="2.2"/>
+        <circle cx="60" cy="56" r="6.5" stroke="#5d1831" stroke-width="2.2" fill="#ffffff"/>
+        <circle cx="60" cy="56" r="2.2" fill="#5d1831"/>
+        <!-- 12 Spokes -->
+        <line x1="60" y1="32" x2="60" y2="80" stroke="#5d1831" stroke-width="1.6"/>
+        <line x1="36" y1="56" x2="84" y2="56" stroke="#5d1831" stroke-width="1.6"/>
+        <line x1="43" y1="39" x2="77" y2="73" stroke="#5d1831" stroke-width="1.6"/>
+        <line x1="77" y1="39" x2="43" y2="73" stroke="#5d1831" stroke-width="1.6"/>
+        <line x1="48" y1="35.2" x2="72" y2="76.8" stroke="#5d1831" stroke-width="1.4"/>
+        <line x1="72" y1="35.2" x2="48" y2="76.8" stroke="#5d1831" stroke-width="1.4"/>
+        <line x1="39.2" y1="44" x2="80.8" y2="68" stroke="#5d1831" stroke-width="1.4"/>
+        <line x1="80.8" y1="44" x2="39.2" y2="68" stroke="#5d1831" stroke-width="1.4"/>
+
+        <!-- Bottom Motto Ribbon Banner -->
+        <path d="M 10,104 Q 60,115 110,104 L 106,113 Q 60,122 14,113 Z" fill="#5d1831"/>
+        <text x="60" y="112.5" fill="#ffffff" font-size="6.4" font-weight="700" text-anchor="middle" letter-spacing="0.4">വിദ്യയാ അമൃതമശ്നുതേ</text>
+      </svg>
+
+      <div class="uni-stack">
+        <div class="uni-line-1">മഹാത്മാഗാന്ധി സർവ്വകലാശാല, കേരളം</div>
+        <div class="uni-line-2">Mahatma Gandhi University, Keralam</div>
+        <div class="uni-line-3">महात्मा गांधी विश्वविद्यालय, केरलम</div>
+      </div>
+    </div>
+    <h1>MGU UGP Examination Results</h1>
+  </header>
+
+  <!-- Form Card -->
+  <main class="card" id="formCard">
+    <label for="exam">Select Examination</label>
+    <div class="select-wrap">
+      <select id="exam">
+        <option>Third Semester MGU-UGP (Honours) Examination</option>
+        <option>Second Semester MGU-UGP (Honours) Examination</option>
+        <option>First Semester MGU-UGP (Honours) Examination</option>
+      </select>
+      <span class="select-divider"></span>
+      <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+
+    <label for="prn">PRN</label>
+    <input type="text" id="prn" placeholder="Enter your PRN" autocomplete="off">
+
+    <div class="captcha-box">
+      <div class="captcha-row">
+        <svg id="captchaImg" width="196" height="58" role="img" aria-label="CAPTCHA"></svg>
+        <button id="refresh" type="button" aria-label="Refresh CAPTCHA">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+            <polyline points="21 3 21 8 16 8"></polyline>
+          </svg>
+        </button>
+      </div>
+      <input type="text" id="captchaInput" placeholder="Enter CAPTCHA code" autocomplete="off">
+    </div>
+
+    <button class="primary" id="verify" type="button">Verify &amp; Proceed</button>
+    <div id="msg"></div>
+  </main>
+
+  <!-- Result Photo Reveal Card -->
+  <section class="card hidden" id="resultCard" aria-live="polite">
+    <div class="result-header">
+      <span class="result-badge">Result Status</span>
+      <div class="result-meta" id="resultMeta"></div>
+    </div>
+
+    <div class="photo-frame" id="photoFrame">
+      <!-- Automatically loads public Alin Jose Perera image with offline fallback -->
+      <img id="resultPhoto" alt="Alin Jose Perera Reaction" referrerpolicy="no-referrer">
+
+      <!-- Offline / Fallback High-Detail Reaction Portrait -->
+      <svg id="fallbackIllustration" class="hidden" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2d4a22"/>
+            <stop offset="50%" stop-color="#4b6b28"/>
+            <stop offset="100%" stop-color="#1e2f18"/>
+          </linearGradient>
+          <radialGradient id="skinGrad" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#d28b56"/>
+            <stop offset="75%" stop-color="#b86f3d"/>
+            <stop offset="100%" stop-color="#965429"/>
+          </radialGradient>
+        </defs>
+        <rect width="360" height="480" fill="url(#bgGrad)"/>
+        <circle cx="55" cy="75" r="45" fill="#6f9c3d" opacity="0.35"/>
+        <circle cx="315" cy="110" r="55" fill="#8bb84a" opacity="0.25"/>
+        <path d="M-20,390 Q80,310 150,430 L-20,480 Z" fill="#4f8a2b" opacity="0.7"/>
+        <path d="M65,335 Q180,305 295,335 L335,480 L25,480 Z" fill="#dc2626"/>
+        <g stroke="#ffffff" stroke-width="5" opacity="0.88">
+          <line x1="115" y1="325" x2="95" y2="480"/>
+          <line x1="155" y1="320" x2="145" y2="480"/>
+          <line x1="205" y1="320" x2="215" y2="480"/>
+          <line x1="245" y1="325" x2="265" y2="480"/>
+          <line x1="40" y1="375" x2="320" y2="375"/>
+          <line x1="30" y1="425" x2="330" y2="425"/>
+        </g>
+        <g stroke="#1e3a8a" stroke-width="7" opacity="0.65">
+          <line x1="135" y1="322" x2="120" y2="480"/>
+          <line x1="180" y1="320" x2="180" y2="480"/>
+          <line x1="225" y1="322" x2="240" y2="480"/>
+          <line x1="35" y1="400" x2="325" y2="400"/>
+          <line x1="25" y1="450" x2="335" y2="450"/>
+        </g>
+        <path d="M128,315 L180,365 L145,395 L112,340 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <path d="M232,315 L180,365 L215,395 L248,340 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <rect x="148" y="275" width="64" height="65" rx="20" fill="#a86234"/>
+        <ellipse cx="98" cy="212" rx="14" ry="24" fill="#b86f3d"/>
+        <ellipse cx="262" cy="212" rx="14" ry="24" fill="#b86f3d"/>
+        <path d="M102,165 C102,95 258,95 258,165 C258,245 232,298 180,298 C128,298 102,245 102,165 Z" fill="url(#skinGrad)"/>
+        <path d="M96,175 C90,115 125,68 185,68 C242,68 268,112 262,175 C255,142 238,128 205,134 C172,140 132,126 96,175 Z" fill="#18181b"/>
+        <path d="M148,142 Q180,148 212,142" stroke="#7c421d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M174,154 L172,172 M186,154 L188,172" stroke="#7c421d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M122,176 Q146,162 168,174" stroke="#18181b" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+        <path d="M192,174 Q214,162 238,176" stroke="#18181b" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="146" cy="192" rx="15" ry="9" fill="#ffffff"/>
+        <circle cx="151" cy="192" r="6.5" fill="#1c1917"/>
+        <circle cx="153" cy="190" r="2" fill="#ffffff"/>
+        <path d="M130,188 Q146,181 162,188" stroke="#5c3014" stroke-width="3" fill="none"/>
+        <ellipse cx="214" cy="192" rx="15" ry="9" fill="#ffffff"/>
+        <circle cx="219" cy="192" r="6.5" fill="#1c1917"/>
+        <circle cx="221" cy="190" r="2" fill="#ffffff"/>
+        <path d="M198,188 Q214,181 230,188" stroke="#5c3014" stroke-width="3" fill="none"/>
+        <path d="M180,185 L174,225 Q180,232 190,225" stroke="#854720" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M138,248 C154,234 206,234 222,248 C216,257 195,253 180,251 C165,253 144,257 138,248 Z" fill="#18181b"/>
+        <path d="M158,262 Q180,257 202,262" stroke="#6b3416" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M168,274 Q180,278 192,274" stroke="#854720" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <div class="photo-caption">
+        <span>AJP 🔥</span>
+        <span style="font-size: 12px; opacity: 0.85;">Result Published</span>
+      </div>
+    </div>
+
+    <button class="secondary" id="backBtn" type="button">Go Back to Portal</button>
+  </section>
+
+<script>
+  let captchaCode = "";
+
+  // Public Google / YouTube image sources for Alin Jose Perera
+  const imageSources = [
+    "https://i.ytimg.com/vi/aCHdl3fhqtA/hqdefault.jpg",
+    "https://i.ytimg.com/vi/fuCvHP26PqY/hqdefault.jpg",
+    "https://i.ytimg.com/vi/4SaIXfT25K0/hqdefault.jpg",
+    "https://i.ytimg.com/vi/GimcR3pIu7w/hqdefault.jpg"
+  ];
+  let currentSourceIdx = 0;
+
+  const photoEl = document.getElementById("resultPhoto");
+  const fallbackSvg = document.getElementById("fallbackIllustration");
+
+  function loadAjpPhoto() {
+    currentSourceIdx = 0;
+    photoEl.classList.remove("hidden");
+    fallbackSvg.classList.add("hidden");
+    photoEl.src = imageSources[currentSourceIdx];
+  }
+
+  photoEl.addEventListener("error", () => {
+    currentSourceIdx++;
+    if (currentSourceIdx < imageSources.length) {
+      photoEl.src = imageSources[currentSourceIdx];
+    } else {
+      // If completely offline, show built-in illustrated portrait
+      photoEl.classList.add("hidden");
+      fallbackSvg.classList.remove("hidden");
+    }
+  });
+
+  function makeCode(len = 6) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let s = "";
+    for (let i = 0; i < len; i++) {
+      s += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return s;
+  }
+
+  function drawCaptcha() {
+    captchaCode = makeCode();
+    const svg = document.getElementById("captchaImg");
+    let out = "";
+
+    // Subtle intersecting lines
+    for (let i = 0; i < 4; i++) {
+      out += `<line x1="${20 + Math.random()*160}" y1="${Math.random()*58}" x2="${20 + Math.random()*160}" y2="${Math.random()*58}" stroke="#6b7280" stroke-width="1"/>`;
+    }
+
+    // Tightly spaced bold monochrome characters
+    [...captchaCode].forEach((ch, i) => {
+      const x = 16 + i * 20;
+      const y = 37 + (Math.random() * 6 - 3);
+      const rot = Math.random() * 20 - 10;
+      out += `<text x="${x}" y="${y}" font-size="25" font-weight="800" font-family="'Courier New', monospace" fill="#111827" transform="rotate(${rot} ${x} ${y})">${ch}</text>`;
+    });
+
+    svg.innerHTML = out;
+  }
+
+  function showMsg(text, cls) {
+    const m = document.getElementById("msg");
+    m.textContent = text;
+    m.className = cls;
+  }
+
+  document.getElementById("refresh").addEventListener("click", () => {
+    drawCaptcha();
+    document.getElementById("captchaInput").value = "";
+  });
+
+  document.getElementById("verify").addEventListener("click", () => {
+    const id = document.getElementById("prn").value.trim();
+    const cap = document.getElementById("captchaInput").value.trim().toUpperCase();
+    const exam = document.getElementById("exam").value;
+
+    if (!id) return showMsg("Please enter your PRN.", "err");
+    if (cap !== captchaCode) {
+      drawCaptcha();
+      document.getElementById("captchaInput").value = "";
+      return showMsg("Incorrect CAPTCHA. Try the new one.", "err");
+    }
+
+    showMsg("", "");
+    document.getElementById("resultMeta").innerHTML = `PRN: <strong>${id}</strong><br>${exam}`;
+    loadAjpPhoto();
+
+    document.getElementById("formCard").classList.add("hidden");
+    document.getElementById("resultCard").classList.remove("hidden");
+  });
+
+  document.getElementById("backBtn").addEventListener("click", () => {
+    document.getElementById("resultCard").classList.add("hidden");
+    document.getElementById("formCard").classList.remove("hidden");
+    document.getElementById("captchaInput").value = "";
+    drawCaptcha();
+  });
+
+  drawCaptcha();
+</script>
+</body>
+</html>
